@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spice Tracker - Connect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        h1 { margin-bottom: 10px; }
+        .url-box {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 18px;
+        }
+        .instructions {
+            text-align: left;
+            max-width: 500px;
+            margin: 20px 0;
+        }
+        .instructions li {
+            margin: 10px 0;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .status.connected {
+            background: rgba(76, 175, 80, 0.3);
+        }
+        .status.disconnected {
+            background: rgba(244, 67, 54, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌶️ Spice Tracker</h1>
+        <p>Your app is ready to connect!</p>
+        
+        <div class="url-box" id="serverUrl">
+            exp://YOUR_IP:8081
+        </div>
+        
+        <div class="instructions">
+            <h3>To connect your phone:</h3>
+            <ol>
+                <li>Make sure your phone is on the same Wi-Fi as this computer</li>
+                <li>Download <strong>Expo Go</strong> from Google Play Store</li>
+                <li>Open Expo Go app</li>
+                <li>Tap "Enter URL manually"</li>
+                <li>Type the URL shown above</li>
+                <li>The app will load!</li>
+            </ol>
+        </div>
+        
+        <button onclick="checkConnection()">Check Server Status</button>
+        <button onclick="showIP()">Show My IP Address</button>
+        
+        <div id="status" class="status disconnected">
+            Checking server...
+        </div>
+    </div>
+
+    <script>
+        // Try to detect the server
+        async function checkConnection() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = 'Checking...';
+            
+            // Try localhost first
+            try {
+                const response = await fetch('http://127.0.0.1:8081', { 
+                    method: 'GET',
+                    mode: 'no-cors'
+                });
+                statusDiv.textContent = '✅ Server is running on port 8081!';
+                statusDiv.className = 'status connected';
+            } catch (e) {
+                statusDiv.textContent = '❌ Server not detected. Make sure you ran: npx expo start';
+                statusDiv.className = 'status disconnected';
+            }
+        }
+        
+        function showIP() {
+            // This is a placeholder - in reality you'd need to know your IP
+            alert('To find your IP address:\n\n1. Open Command Prompt\n2. Type: ipconfig\n3. Look for "IPv4 Address"\n\nIt will look like: 192.168.1.XXX');
+        }
+        
+        // Check on load
+        checkConnection();
+    </script>
+</body>
+</html>
